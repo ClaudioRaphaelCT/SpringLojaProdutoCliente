@@ -1,4 +1,4 @@
-package com.raphael.financeiro.services.cliente;
+package com.raphael.financeiro.services.cliente.command;
 
 import com.raphael.financeiro.domain.cliente.ClienteMapper;
 import com.raphael.financeiro.domain.cliente.ClienteRepository;
@@ -14,11 +14,12 @@ import org.springframework.stereotype.Service;
 
 @Service
 @AllArgsConstructor
-public class ClienteBusinessService {
+public class ClienteCommandServiceImpl implements ClienteCommandService {
     private final ClienteRepository repository;
     private final ClienteMapper mapper;
     private final MessageService message;
 
+    @Override
     @Transactional
     public MessageResponse<ClienteResponse> inserir(ClienteRequest request) {
         var cliente = mapper.toEntity(request);
@@ -29,6 +30,7 @@ public class ClienteBusinessService {
         );
     }
 
+    @Override
     @Transactional
     public MessageResponse<ClienteResponse> atualizar(Long id, ClienteRequest request) {
         var cliente = repository.findById(id).orElseThrow(() -> {
@@ -43,8 +45,9 @@ public class ClienteBusinessService {
 
     }
 
+    @Override
     @Transactional
-    public MessageResponse<ClienteResponse> apagar(Long id) {
+    public MessageResponse<Void> apagar(Long id) {
         if (!repository.existsById(id)) {
             throw new NotFoundException(message.getMessage("cliente.id.inexistente", id));
         }
@@ -55,8 +58,9 @@ public class ClienteBusinessService {
         );
     }
 
+    @Override
     @Transactional
-    public MessageResponse<ClienteResponse> inserirValorCarteira(Long id, ClienteValorDTO request) {
+    public MessageResponse<Void> inserirValorCarteira(Long id, ClienteValorDTO request) {
         var cliente = repository.findById(id).orElseThrow(() -> {
             return new NotFoundException(message.getMessage("cliente.id.inexistente", id));
         });

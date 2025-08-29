@@ -3,7 +3,7 @@ package com.raphael.financeiro.controller.loja;
 import com.raphael.financeiro.dto.api.MessageResponse;
 import com.raphael.financeiro.dto.loja.LojaRequest;
 import com.raphael.financeiro.dto.loja.LojaResponse;
-import com.raphael.financeiro.services.loja.LojaBusinessService;
+import com.raphael.financeiro.services.loja.command.LojaCommandService;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -12,8 +12,8 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("v1/lojas")
 @AllArgsConstructor
-public class LojaBusinessController {
-    private final LojaBusinessService service;
+public class LojaCommandController {
+    private final LojaCommandService service;
 
     @PostMapping
     public ResponseEntity<MessageResponse<LojaResponse>> inserir(@RequestBody LojaRequest request) {

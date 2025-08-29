@@ -25,20 +25,11 @@ public class Loja {
     private Double lucro;
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true, mappedBy = "loja")
     private List<Produto> produtos = new ArrayList<>();
-
-    @PrePersist
-    protected void setLucro() {
-        this.lucro = 0.00;
-    }
-
-    public void adicionarAoCaixa(Double valor) {
+    
+    public void inicializarParaNovoRegistro() {
         if (this.caixa == null) {
             this.caixa = 0.00;
         }
-        this.caixa += valor;
-    }
-
-    public void atualizarValorCaixa(Double valor) {
-        this.caixa += valor;
+        this.lucro = 0.00;
     }
 }

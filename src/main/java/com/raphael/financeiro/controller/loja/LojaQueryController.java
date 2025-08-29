@@ -2,7 +2,7 @@ package com.raphael.financeiro.controller.loja;
 
 import com.raphael.financeiro.dto.api.MessageResponse;
 import com.raphael.financeiro.dto.loja.LojaResponse;
-import com.raphael.financeiro.services.loja.LojaViewService;
+import com.raphael.financeiro.services.loja.query.LojaQueryService;
 import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -12,8 +12,8 @@ import java.util.List;
 @RestController
 @RequestMapping("v1/lojas")
 @AllArgsConstructor
-public class LojaViewController {
-    private final LojaViewService service;
+public class LojaQueryController {
+    private final LojaQueryService service;
 
     @GetMapping
     public ResponseEntity<MessageResponse<List<LojaResponse>>> visualizarTodos() {

@@ -3,7 +3,6 @@ package com.raphael.financeiro.advice;
 import com.raphael.financeiro.dto.api.ExceptionResponse;
 import com.raphael.financeiro.dto.api.SimpleExceptionResponse;
 import com.raphael.financeiro.exceptions.NotFoundException;
-import com.raphael.financeiro.exceptions.RecursoNaoEncontradoException;
 import com.raphael.financeiro.utils.MessageService;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -36,12 +35,6 @@ public class HandlerException {
 
     @ExceptionHandler(NotFoundException.class)
     public ResponseEntity<SimpleExceptionResponse> notFoundException(NotFoundException ex) {
-        var response = new SimpleExceptionResponse(ex.getMessage());
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
-    }
-
-    @ExceptionHandler(RecursoNaoEncontradoException.class)
-    public ResponseEntity<SimpleExceptionResponse> recursoNaoEncontradoException(RecursoNaoEncontradoException ex) {
         var response = new SimpleExceptionResponse(ex.getMessage());
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
     }

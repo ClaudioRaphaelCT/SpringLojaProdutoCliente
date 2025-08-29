@@ -23,5 +23,12 @@ public class Produto {
     @JoinColumn(name = "loja_id")
     @ManyToOne(fetch = FetchType.LAZY)
     private Loja loja;
-    
+
+    public Double diferencaValor(Double novoValor) {
+        if (this.valor == null) {
+            this.valor = novoValor;
+        }
+        return novoValor - this.valor;
+    }
+
 }

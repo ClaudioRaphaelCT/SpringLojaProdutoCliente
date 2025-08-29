@@ -1,4 +1,4 @@
-package com.raphael.financeiro.services.cliente;
+package com.raphael.financeiro.services.cliente.query;
 
 import com.raphael.financeiro.domain.cliente.Cliente;
 import com.raphael.financeiro.domain.cliente.ClienteMapper;
@@ -13,11 +13,12 @@ import java.util.List;
 
 @Service
 @AllArgsConstructor
-public class ClienteViewService {
+public class ClienteQueryServiceImp implements ClienteQueryService {
     private final ClienteRepository repository;
     private final ClienteMapper mapper;
     private final MessageService message;
 
+    @Override
     public MessageResponse<List<ClienteResponse>> visualizarTodos() {
         List<Cliente> clientes = repository.findAll();
         return new MessageResponse<>(

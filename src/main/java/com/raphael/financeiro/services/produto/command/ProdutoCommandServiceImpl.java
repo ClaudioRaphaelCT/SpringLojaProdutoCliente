@@ -1,4 +1,4 @@
-package com.raphael.financeiro.services.produto;
+package com.raphael.financeiro.services.produto.command;
 
 import com.raphael.financeiro.domain.loja.LojaRepository;
 import com.raphael.financeiro.domain.produto.ProdutoMapper;
@@ -14,12 +14,13 @@ import org.springframework.stereotype.Service;
 
 @Service
 @AllArgsConstructor
-public class ProdutoBusinessService {
+public class ProdutoCommandServiceImpl implements ProdutoCommandService {
     private final ProdutoRepository repository;
     private final LojaRepository lojaRepository;
     private final ProdutoMapper mapper;
     private final MessageService message;
 
+    @Override
     @Transactional
     public MessageResponse<ProdutoResponse> inserir(ProdutoRequest request) {
         var loja = lojaRepository.findById(request.lojaId()).orElseThrow(() -> {
@@ -27,7 +28,6 @@ public class ProdutoBusinessService {
         });
         var produto = mapper.toEntity(request);
         produto.setLoja(loja);
-        loja.adicionarAoCaixa(produto.getValor());
         produto = repository.save(produto);
         return new MessageResponse<>(
                 message.getMessage("produto.inserir.sucesso",
@@ -35,6 +35,7 @@ public class ProdutoBusinessService {
                 mapper.toDTO(produto));
     }
 
+    @Override
     @Transactional
     public MessageResponse<ProdutoResponse> atualizar(Long id, ProdutoRequest request) {
         var produto = repository.findById(id).orElseThrow(() -> {
@@ -45,8 +46,7 @@ public class ProdutoBusinessService {
         var loja = lojaRepository.findById(produto.getLoja().getId()).orElseThrow(() -> {
             return new NotFoundException(message.getMessage("loja.id.inexistente", produto.getLoja().getId()));
         });
-        Double diferencaValor = produto.getValor() - valorAntigo;
-        loja.atualizarValorCaixa(diferencaValor);
+        Double diferencaValor = produto.diferencaValor(request.valor());
         produtoAtualizado = repository.save(produtoAtualizado);
         return new MessageResponse<>(
                 message.getMessage("produto.atualizar.sucesso", id),
@@ -54,6 +54,7 @@ public class ProdutoBusinessService {
         );
     }
 
+    @Override
     @Transactional
     public MessageResponse<ProdutoResponse> apagar(Long id) {
         if (!repository.existsById(id)) {
